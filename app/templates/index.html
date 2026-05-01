@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Network Monitor</title>
+</head>
+<body>
+
+<h2>Tambah Target</h2>
+<form method="POST" action="/add">
+    <input type="text" name="name" placeholder="Nama" required>
+    <input type="text" name="url" placeholder="https://example.com" required>
+    <button type="submit">Tambah</button>
+</form>
+
+<hr>
+
+<h2>Daftar Target</h2>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Nama</th>
+        <th>URL</th>
+        <th>Status</th>
+        <th>Last Check</th>
+        <th>Action</th>
+    </tr>
+
+    {% for t in targets %}
+    <tr>
+        <td>{{ t.name }}</td>
+        <td>{{ t.url }}</td>
+
+        <td>
+            {% if t.status %}
+                <span style="color: green;">UP</span>
+            {% else %}
+                <span style="color: red;">DOWN</span>
+            {% endif %}
+        </td>
+
+        <td>{{ t.last_checked }}</td>
+
+        <td>
+            <a href="/delete/{{ t.id }}"
+               onclick="return confirm('Yakin hapus data ini?')"
+               style="color:white;background:red;padding:5px 10px;border-radius:5px;text-decoration:none;">
+               Hapus
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>
